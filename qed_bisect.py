@@ -13,6 +13,8 @@ Standard library only. Linux/WSL (process groups, /proc).  See README.md.
 """
 import argparse, json, os, re, shlex, signal, subprocess, sys, tempfile, time
 
+__version__ = "0.1.0"
+
 AXIOM = "Axiom qb_cheat : forall (A : Type), A.\n"
 CHEAT = "all: exact (qb_cheat _)."
 KEYWORDS = r"(?:Lemma|Theorem|Corollary|Proposition|Fact|Remark|Example|Definition|Instance|Let|Local\s+Lemma|Local\s+Theorem)"
@@ -323,7 +325,9 @@ class Runner:
 # ---------------------------------------------------------------- driver
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Find the proof step that makes a Rocq Qed slow.")
+    ap = argparse.ArgumentParser(
+        prog="qed-bisect", description="Find the proof step that makes a Rocq Qed slow.",
+        epilog="Exit status: 0 report printed, 2 bad input (file, lemma, proof that does not compile).")
     ap.add_argument("file")
     ap.add_argument("lemma")
     ap.add_argument("--rocq", default="rocq c", help="compiler command (default: 'rocq c')")
@@ -337,15 +341,28 @@ def main(argv=None):
     ap.add_argument("--json", metavar="PATH", help="write the report as JSON")
     ap.add_argument("--full", action="store_true", help="print every step, not only the notable ones")
     ap.add_argument("--verbose", "-v", action="store_true")
+    ap.add_argument("--version", action="version", version="%(prog)s " + __version__)
     ap.add_argument("args", nargs="*", help="after `--`: arguments for rocq (-Q/-R, ...)")
     a = ap.parse_args(argv)
     a.profile_args = lambda: (["-profile", os.path.abspath(a.profile)] if a.profile else [])
-    with open(a.file, encoding="latin-1", newline="") as f:
-        src = f.read()
-    proof = Proof(src, a.lemma)
+    if os.name != "posix":
+        print("qed-bisect: needs Linux or another POSIX system (process groups); on Windows, use WSL", file=sys.stderr)
+        return 2
+    try:
+        with open(a.file, encoding="latin-1", newline="") as f:
+            src = f.read()
+    except OSError as e:
+        print("qed-bisect: %s" % e, file=sys.stderr)
+        return 2
+    try:
+        proof = Proof(src, a.lemma)
+    except SystemExit as e:
+        print(e.code, file=sys.stderr)
+        return 2
     n = len(proof.steps)
     if n == 0:
-        raise SystemExit("qed-bisect: empty proof")
+        print("qed-bisect: empty proof", file=sys.stderr)
+        return 2
     R = Runner(a, proof)
     print("%s: lemma %s, %d steps" % (a.file, a.lemma, n), file=sys.stderr)
 

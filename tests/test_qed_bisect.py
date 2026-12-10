@@ -34,6 +34,26 @@ class Splitter(unittest.TestCase):
             qb.Proof("Definition d := 1.\nQed.\n", "d")
 
 
+class CommandLine(unittest.TestCase):
+    def run_tool(self, *args):
+        return subprocess.run([sys.executable, os.path.join(ROOT, "qed_bisect.py")] + list(args),
+                              capture_output=True, text=True)
+
+    def test_version(self):
+        r = self.run_tool("--version")
+        self.assertEqual(r.returncode, 0)
+        self.assertRegex(r.stdout, r"^qed-bisect \d+\.\d+\.\d+")
+
+    def test_missing_file_exits_2(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_tool(os.path.join(d, "none.v"), "l").returncode, 2)
+
+    def test_unknown_lemma_exits_2(self):
+        r = self.run_tool(os.path.join(ROOT, "cases", "slow_tactic_only.v"), "no_such_lemma")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("qed-bisect:", r.stderr)
+
+
 FAKE_ROCQ = r"""
 import sys
 args = sys.argv[1:]
