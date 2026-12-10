@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qed-bisect"
+version = "0.1.0"
+description = "Find the proof step that makes a Rocq Qed slow, and tell it apart from tactics that are merely slow."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "The qed-bisect Authors" }]
+keywords = ["rocq", "coq", "proof-assistant", "performance", "profiling", "bisection", "kernel", "formal-methods", "theorem-proving"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = []
+
+[project.scripts]
+qed-bisect = "qed_bisect:main"
+
+[project.urls]
+Homepage = "https://github.com/aizelin/qed-bisect"
+Source = "https://github.com/aizelin/qed-bisect"
+Issues = "https://github.com/aizelin/qed-bisect/issues"
+Changelog = "https://github.com/aizelin/qed-bisect/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+py-modules = ["qed_bisect"]

@@ -2,3 +2,6 @@ scratch/
 __pycache__/
 qbprobe_*
 .qbprobe_*
+build/
+dist/
+*.egg-info/

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "qed-bisect"
+abstract: "Find the proof step that makes a Rocq Qed slow, and tell it apart from tactics that are merely slow."
+authors:
+  - name: "The qed-bisect Authors"
+version: "0.1.0"
+date-released: "2026-12-10"
+license: Apache-2.0
+repository-code: "https://github.com/aizelin/qed-bisect"
+url: "https://github.com/aizelin/qed-bisect"
+keywords:
+  - rocq
+  - coq
+  - proof-assistant
+  - performance
+  - profiling
+  - bisection
+  - kernel
+  - formal-methods
+  - theorem-proving
