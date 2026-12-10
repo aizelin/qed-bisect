@@ -1,3 +1,5 @@
+(* Copyright 2026 The qed-bisect Authors *)
+(* SPDX-License-Identifier: Apache-2.0 *)
 (* Opaque only restricts tactics: the kernel still unfolds. A step that bypasses the
    tactic-side check pushes the whole computation onto the Qed. *)
 Fixpoint fib (n : nat) : nat :=

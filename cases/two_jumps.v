@@ -1,3 +1,5 @@
+(* Copyright 2026 The qed-bisect Authors *)
+(* SPDX-License-Identifier: Apache-2.0 *)
 (* Two kernel-slow steps of different cost: both are reported. *)
 Fixpoint fib (n : nat) : nat :=
   match n with

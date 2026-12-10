@@ -1,3 +1,5 @@
+# Copyright 2026 The qed-bisect Authors
+# SPDX-License-Identifier: Apache-2.0
 import glob, json, os, re, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

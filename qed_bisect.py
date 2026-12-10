@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 The qed-bisect Authors
+# SPDX-License-Identifier: Apache-2.0
 """qed-bisect: find the proof step that makes a Rocq `Qed` slow.
 
 For a prefix of k proof steps, the remaining goals are closed with a local axiom

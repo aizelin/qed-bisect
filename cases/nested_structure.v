@@ -1,3 +1,5 @@
+(* Copyright 2026 The qed-bisect Authors *)
+(* SPDX-License-Identifier: Apache-2.0 *)
 (* Bullets and braces: the slow step sits deep inside nested focus; a slow tactic
    (idtac loop) elsewhere must not be reported as a kernel problem. *)
 Fixpoint fib (n : nat) : nat :=

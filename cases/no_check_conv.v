@@ -1,3 +1,5 @@
+(* Copyright 2026 The qed-bisect Authors *)
+(* SPDX-License-Identifier: Apache-2.0 *)
 (* Qed slow, tactics fast: exact_no_check skips the check, the kernel pays at Qed. *)
 Fixpoint fib (n : nat) : nat :=
   match n with
