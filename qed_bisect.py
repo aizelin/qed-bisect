@@ -283,11 +283,12 @@ class Runner:
             rc, reason, out = run_guarded(cmd, self.dir, self.a.timeout, self.a.max_rss_mb)
             times = parse_time_file(tf)
         finally:
-            for ext in (".v", ".time", ".vo", ".vok", ".vos", ".glob", ".aux"):
-                try:
-                    os.remove(os.path.join(self.dir, name + ext))
-                except OSError:
-                    pass
+            for ext in (".v", ".time", ".vo", ".vok", ".vos", ".glob", ".aux", ".lia.cache"):
+                for fn in (name + ext, "." + name + ext):
+                    try:
+                        os.remove(os.path.join(self.dir, fn))
+                    except OSError:
+                        pass
         return rc, reason, out, times
 
     def remeasure(self, k):
