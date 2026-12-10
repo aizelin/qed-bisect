@@ -7,7 +7,7 @@ Fixpoint fib (n : nat) : nat :=
   | S m => match m with 0 => 1 | S p => fib m + fib p end
   end.
 
-Lemma two : fib 26 = 121393 /\ fib 26 = 121393 /\ 2 + 2 = 4 /\ True.
+Lemma two : fib 26 = 121393 /\ fib 25 = 75025 /\ 2 + 2 = 4 /\ True.
 Proof.
   split.
   { (* QB-EXPECT: exact_no_check *)
