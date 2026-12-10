@@ -309,7 +309,7 @@ class Runner:
         rc, reason, out, times = self.compile(text, "k%d" % k)
         if reason:
             r = (float(self.a.timeout) if reason == "timeout" else float("inf"), reason)
-        elif off in times:
+        elif rc == 0 and off in times:     # rocq also times a Qed that the kernel rejects
             r = (times[off][1], "ok")
         else:
             r = (float("nan"), "error")
