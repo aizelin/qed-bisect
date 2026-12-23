@@ -1,16 +1,38 @@
+<div align="center">
+
 # qed-bisect
 
+[Français](README.fr.md) · **English**
+
+**Find the proof step that makes a Rocq `Qed` slow.**<br/>
+And tell it apart from tactics that are merely slow.
+
 [![CI](https://github.com/aizelin/qed-bisect/actions/workflows/ci.yml/badge.svg)](https://github.com/aizelin/qed-bisect/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
+[![Release](https://img.shields.io/github/v/release/aizelin/qed-bisect?color=283272)](https://github.com/aizelin/qed-bisect/releases)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-283272)](pyproject.toml)
+![Python dependencies: none](https://img.shields.io/badge/python%20dependencies-none-2e7d32)
 
-Find the proof step that makes a [Rocq](https://rocq-prover.org/) `Qed` slow, and tell it apart from tactics that
-are merely slow.
+[At a glance](#at-a-glance) · [Installation](#installation) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Usage](#usage) · [Limits](#limits) · [Tests and measured cases](#tests-and-measured-cases) · [Contributing](#contributing)
 
-A slow `Qed` is the kernel re-checking the proof term. The tactic script may have been fast: a `simpl`, `change` or
-`exact_no_check` can leave a conversion that only the kernel pays for. The Rocq wiki
+</div>
+
+---
+
+## At a glance
+
+A slow `Qed` is the [Rocq](https://rocq-prover.org/) kernel re-checking the proof term. The tactic script may have been
+fast: a `simpl`, `change` or `exact_no_check` can leave a conversion that only the kernel pays for. The Rocq wiki
 ([Troubleshooting](https://github.com/rocq-prover/rocq/wiki/Troubleshooting)) describes a manual search: cut the
 proof, close the rest, time `Qed`. `qed-bisect` automates that search.
+
+```mermaid
+flowchart LR
+  P["Proof split<br/>into steps"] --> K["Keep the first k steps,<br/>close the rest<br/>with a local axiom"]
+  K --> T["Time the Qed"]
+  T -->|"search over k"| K
+  T --> V["Step where the Qed<br/>time jumps, with its line"]
+```
 
 - Locates the steps where the `Qed` time jumps, with re-measurement around each jump.
 - Reports slow tactics separately, from one tactics-only run.
@@ -128,6 +150,11 @@ Continuous integration runs the whole suite in the `rocq/rocq-prover:9.2` contai
 
 `coq-tools` minimises bug reports, and the UniMath wiki page "My proof is slow" describes the same manual method as
 the Rocq wiki. No other tool automating the search is known to the authors.
+
+## See also
+
+[rocq-buildspeed](https://github.com/aizelin/rocq-buildspeed) shows where the time of a whole build goes, and
+[rocq-ledger](https://github.com/aizelin/rocq-ledger) skips rebuilds that are not needed.
 
 ## Contributing
 
