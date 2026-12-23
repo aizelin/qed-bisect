@@ -26,13 +26,9 @@ fast: a `simpl`, `change` or `exact_no_check` can leave a conversion that only t
 ([Troubleshooting](https://github.com/rocq-prover/rocq/wiki/Troubleshooting)) describes a manual search: cut the
 proof, close the rest, time `Qed`. `qed-bisect` automates that search.
 
-```mermaid
-flowchart LR
-  P["Proof split<br/>into steps"] --> K["Keep the first k steps,<br/>close the rest<br/>with a local axiom"]
-  K --> T["Time the Qed"]
-  T -->|"search over k"| K
-  T --> V["Step where the Qed<br/>time jumps, with its line"]
-```
+<p align="center">
+  <img alt="qed-bisect cuts a slow Rocq proof into steps, closes the rest after step k with a local axiom, times the Qed and searches over k; on the shipped example, step 2 adds 2.40 seconds and step 4 adds 1.87 seconds" src="docs/img/how-it-works.en.svg" width="640">
+</p>
 
 - Locates the steps where the `Qed` time jumps, with re-measurement around each jump.
 - Reports slow tactics separately, from one tactics-only run.

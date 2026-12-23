@@ -26,13 +26,9 @@ tactiques a pu être rapide : un `simpl`, un `change` ou un `exact_no_check` peu
 paie. Le wiki de Rocq ([Troubleshooting](https://github.com/rocq-prover/rocq/wiki/Troubleshooting)) décrit une recherche
 à la main : couper la preuve, fermer le reste, chronométrer `Qed`. `qed-bisect` automatise cette recherche.
 
-```mermaid
-flowchart LR
-  P["Preuve découpée<br/>en étapes"] --> K["Garder les k premières,<br/>fermer le reste<br/>par un axiome local"]
-  K --> T["Chronométrer<br/>le Qed"]
-  T -->|"recherche sur k"| K
-  T --> V["Étape où le temps<br/>du Qed bondit,<br/>avec sa ligne"]
-```
+<p align="center">
+  <img alt="qed-bisect découpe une preuve Rocq lente en pas, ferme le reste après le pas k par un axiome local, chronomètre le Qed et cherche sur k ; sur l'exemple fourni, le pas 2 ajoute 2,40 secondes et le pas 4 ajoute 1,87 seconde" src="docs/img/how-it-works.fr.svg" width="640">
+</p>
 
 - Localise les étapes où le temps du `Qed` bondit, avec une nouvelle mesure autour de chaque saut.
 - Signale à part les tactiques lentes, grâce à un passage sans vérification du noyau.
